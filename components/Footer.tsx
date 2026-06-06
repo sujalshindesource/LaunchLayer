@@ -46,30 +46,30 @@ export default function Footer() {
               onClick={handleScrollTop}
               className="flex items-center gap-2 group cursor-pointer"
             >
-              <span className="text-[14px] font-bold uppercase tracking-[0.35em] text-white transition-all group-hover:tracking-[0.38em] group-hover:text-brand-red select-none">
+              <span className="text-[16px] font-bold uppercase tracking-[0.35em] text-white transition-all group-hover:tracking-[0.38em] group-hover:text-brand-red select-none">
                 Launch<span className="text-white/60 group-hover:text-white">Layer</span>
               </span>
             </a>
             
-            <p className="max-w-xs text-[11px] sm:text-xs text-white/40 leading-relaxed font-light mt-2">
+            <p className="max-w-xs text-[13px] sm:text-[14px] text-white/40 leading-relaxed font-light mt-2">
               Launch Layer constructs immersive digital portals, premium 3D structures, and Apple-grade systems layer by layer.
             </p>
           </div>
 
           {/* Quick Links Column */}
           <div className="md:col-span-3 flex flex-col gap-4">
-            <h4 className="font-mono text-[9px] uppercase tracking-wider text-white/40">Navigation Nodes</h4>
+            <h4 className="font-mono text-[11px] sm:text-[12px] uppercase tracking-wider text-white/40">Navigation Nodes</h4>
             <div className="grid grid-cols-2 gap-2">
-              <a href="#home" onClick={handleScrollTop} className="text-[11px] text-white/60 hover:text-brand-red transition-colors w-fit">
+              <a href="#home" onClick={handleScrollTop} className="text-[13px] sm:text-[14px] text-white/60 hover:text-brand-red transition-colors w-fit">
                 Home
               </a>
-              <a href="#services" onClick={(e) => handleLinkClick(e, "#services")} className="text-[11px] text-white/60 hover:text-brand-red transition-colors w-fit">
+              <a href="#services" onClick={(e) => handleLinkClick(e, "#services")} className="text-[13px] sm:text-[14px] text-white/60 hover:text-brand-red transition-colors w-fit">
                 Services
               </a>
-              <a href="#work" onClick={(e) => handleLinkClick(e, "#work")} className="text-[11px] text-white/60 hover:text-brand-red transition-colors w-fit">
+              <a href="#work" onClick={(e) => handleLinkClick(e, "#work")} className="text-[13px] sm:text-[14px] text-white/60 hover:text-brand-red transition-colors w-fit">
                 Work
               </a>
-              <a href="#contact" onClick={(e) => handleLinkClick(e, "#contact")} className="text-[11px] text-white/60 hover:text-brand-red transition-colors w-fit">
+              <a href="#contact" onClick={(e) => handleLinkClick(e, "#contact")} className="text-[13px] sm:text-[14px] text-white/60 hover:text-brand-red transition-colors w-fit">
                 Contact
               </a>
             </div>
@@ -77,7 +77,7 @@ export default function Footer() {
 
           {/* System Social links */}
           <div className="md:col-span-4 flex flex-col gap-4">
-            <h4 className="font-mono text-[9px] uppercase tracking-wider text-white/40">Social Channels</h4>
+            <h4 className="font-mono text-[11px] sm:text-[12px] uppercase tracking-wider text-white/40">Social Channels</h4>
             <div className="flex gap-3">
               <a
                 href="#"
@@ -114,7 +114,7 @@ export default function Footer() {
         <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
 
         {/* Bottom Section: Legal & Copyrights */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between pt-2 gap-6 font-mono text-[9px] uppercase tracking-widest text-white/30">
+        <div className="flex flex-col md:flex-row md:items-center justify-between pt-2 gap-6 font-mono text-[11px] sm:text-[12px] uppercase tracking-widest text-white/30">
           
           {/* Copyrights */}
           <div className="flex items-center gap-2">

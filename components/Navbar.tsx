@@ -99,7 +99,7 @@ export default function Navbar() {
               onClick={(e) => handleLinkClick(e, "#home")}
               className="flex items-center gap-2 group cursor-pointer"
             >
-              <span className="text-[14px] font-bold uppercase tracking-[0.35em] text-white transition-all group-hover:tracking-[0.38em] group-hover:text-brand-red select-none">
+              <span className="text-[15px] sm:text-base font-bold uppercase tracking-[0.35em] text-white transition-all group-hover:tracking-[0.38em] group-hover:text-brand-red select-none">
                 Launch<span className="text-white/60 group-hover:text-white">Layer</span>
               </span>
             </a>
@@ -113,7 +113,7 @@ export default function Navbar() {
                     key={link.name}
                     href={link.href}
                     onClick={(e) => handleLinkClick(e, link.href)}
-                    className={`relative text-[11px] font-medium uppercase tracking-widest px-4 py-2 rounded-full transition-all duration-300 ${
+                    className={`relative text-[13px] sm:text-sm font-medium uppercase tracking-widest px-4 py-2 rounded-full transition-all duration-300 ${
                       isActive
                         ? "text-white bg-white/5"
                         : "text-white/60 hover:text-white hover:bg-white/5"
@@ -134,7 +134,7 @@ export default function Navbar() {
               <a
                 href="#contact"
                 onClick={(e) => handleLinkClick(e, "#contact")}
-                className="relative overflow-hidden group inline-flex items-center gap-1.5 px-4.5 py-2 border border-brand-red/40 rounded-full text-[10px] font-semibold uppercase tracking-widest text-white transition-all duration-300 hover:border-brand-red hover:bg-brand-red/5 bg-brand-red/5"
+                className="relative overflow-hidden group inline-flex items-center gap-1.5 px-4.5 py-2 border border-brand-red/40 rounded-full text-[12px] font-semibold uppercase tracking-widest text-white transition-all duration-300 hover:border-brand-red hover:bg-brand-red/5 bg-brand-red/5"
               >
                 <span className="relative z-10">Start Launch</span>
                 <ArrowUpRight className="w-3.5 h-3.5 relative z-10 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -202,7 +202,7 @@ export default function Navbar() {
             <a
               href="#contact"
               onClick={(e) => handleLinkClick(e, "#contact")}
-              className="w-full flex items-center justify-between px-6 py-4 border border-brand-red/50 bg-brand-red/5 text-xs uppercase tracking-widest font-bold rounded-lg text-white"
+              className="w-full flex items-center justify-between px-6 py-4 border border-brand-red/50 bg-brand-red/5 text-sm uppercase tracking-widest font-bold rounded-lg text-white"
             >
               <span>Initialize Project</span>
               <ArrowUpRight className="w-4 h-4" />

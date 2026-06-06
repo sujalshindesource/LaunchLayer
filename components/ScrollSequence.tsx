@@ -89,7 +89,7 @@ export default function ScrollSequence() {
       drawFrame(scrollObj.frame);
     };
 
-    // Draw frame utilizing cover scaling logic (similar to CSS object-fit: cover)
+    // Draw frame utilizing dynamic contain/cover scaling logic (contain on mobile, cover on desktop)
     const drawFrame = (index: number) => {
       const roundedIndex = Math.min(framesCount - 1, Math.max(0, Math.round(index)));
       const img = images[roundedIndex];
@@ -109,14 +109,26 @@ export default function ScrollSequence() {
       let offsetX = 0;
       let offsetY = 0;
 
-      if (canvasRatio > imgRatio) {
-        // Canvas is wider than image aspect ratio
-        drawHeight = canvasWidth / imgRatio;
-        offsetY = (canvasHeight - drawHeight) / 2;
+      const isMobile = window.innerWidth < 768;
+
+      if (isMobile) {
+        // CONTAIN behavior on mobile to show the full video frame
+        if (canvasRatio > imgRatio) {
+          drawWidth = canvasHeight * imgRatio;
+          offsetX = (canvasWidth - drawWidth) / 2;
+        } else {
+          drawHeight = canvasWidth / imgRatio;
+          offsetY = (canvasHeight - drawHeight) / 2;
+        }
       } else {
-        // Canvas is taller than image aspect ratio
-        drawWidth = canvasHeight * imgRatio;
-        offsetX = (canvasWidth - drawWidth) / 2;
+        // COVER behavior on desktop (original behavior)
+        if (canvasRatio > imgRatio) {
+          drawHeight = canvasWidth / imgRatio;
+          offsetY = (canvasHeight - drawHeight) / 2;
+        } else {
+          drawWidth = canvasHeight * imgRatio;
+          offsetX = (canvasWidth - drawWidth) / 2;
+        }
       }
 
       ctx.clearRect(0, 0, canvasWidth, canvasHeight);
@@ -124,9 +136,15 @@ export default function ScrollSequence() {
     };
 
     // Initial resize call
-    window.addEventListener("resize", resizeCanvas);
+    const handleResize = () => {
+      resizeCanvas();
+      ScrollTrigger.refresh();
+      const lenis = (window as any).lenis;
+      if (lenis) lenis.resize();
+    };
+    window.addEventListener("resize", handleResize);
     resizeCanvas();
-    
+
     // Scrub counter timeline with EXPLICIT GSAP PINNING to center the frame assembly
     const anim = gsap.to(scrollObj, {
       frame: framesCount - 1,
@@ -135,13 +153,13 @@ export default function ScrollSequence() {
         trigger: triggerRef.current, // Pin the parent section
         start: "top top",
         end: "+=260%", // Pin for 2.6x the screen height
-        scrub: 0.4, // Smooth inertial scrub
+        scrub: 1,
         pin: true, // Explicit GSAP Pinning
         pinSpacing: true, // Spacing generated naturally by GSAP
-        anticipatePin: 1, // Buffers layout jumps on pinning entry
+        anticipatePin: 0,
         onUpdate: (self) => {
           drawFrame(scrollObj.frame);
-          
+
           // Track scroll progress to animate overlay text indices
           const progress = self.progress;
           let activeIdx = null;
@@ -158,16 +176,29 @@ export default function ScrollSequence() {
       },
     });
 
+    const handleFullscreenChange = () => {
+      setTimeout(() => {
+        ScrollTrigger.refresh();
+        const lenis = (window as any).lenis;
+        if (lenis) lenis.resize();
+      }, 300);
+    };
+    window.removeEventListener("resize", resizeCanvas);
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+    document.addEventListener("webkitfullscreenchange", handleFullscreenChange);
+    // here is the may be the mistake 
     return () => {
-      window.removeEventListener("resize", resizeCanvas);
+      window.removeEventListener("resize", handleResize);
+      document.removeEventListener("fullscreenchange", handleFullscreenChange);
+      document.removeEventListener("webkitfullscreenchange", handleFullscreenChange);
       anim.scrollTrigger?.kill();
       anim.kill();
     };
   }, [images]);
 
   return (
-    <section ref={triggerRef} className="relative w-full h-screen bg-brand-black overflow-hidden select-none">
-      
+    <section ref={triggerRef} className="relative w-full h-screen bg-black overflow-hidden select-none">
+
       {/* Viewport Frame Container */}
       <div ref={containerRef} className="relative w-full h-full overflow-hidden flex items-center justify-center">
         {loading ? (
@@ -178,7 +209,7 @@ export default function ScrollSequence() {
               <div className="absolute inset-0 border-t-2 border-brand-red rounded-full animate-spin [animation-duration:1.2s]"></div>
               <span className="text-sm font-semibold tracking-widest text-white">{loadPercent}%</span>
             </div>
-            
+
             <p className="mt-8 text-xs font-bold uppercase tracking-[0.25em] text-brand-red animate-pulse">
               Buffering Assembly Sequence
             </p>
@@ -187,7 +218,7 @@ export default function ScrollSequence() {
           <>
             {/* Canvas Player */}
             <canvas ref={canvasRef} className="w-full h-full block bg-black sequence-canvas-active" />
-            
+
             {/* Atmospheric Red Glowing Overlays representing Imperial Night theme */}
             <div className="absolute inset-0 bg-gradient-to-r from-brand-black/95 via-transparent to-brand-black/90 pointer-events-none"></div>
             <div className="absolute inset-0 bg-gradient-to-b from-brand-black/40 via-transparent to-brand-black/90 pointer-events-none"></div>
@@ -201,16 +232,15 @@ export default function ScrollSequence() {
                   return (
                     <div
                       key={idx}
-                      className={`absolute left-0 bottom-0 max-w-md transition-all duration-[800ms] cubic-bezier(0.16, 1, 0.3, 1) flex flex-col gap-1.5 border-l border-brand-red/50 pl-5 ${
-                        isActive
+                      className={`absolute left-0 bottom-0 max-w-md transition-all duration-[800ms] cubic-bezier(0.16, 1, 0.3, 1) flex flex-col gap-1.5 border-l border-brand-red/50 pl-5 ${isActive
                           ? "opacity-100 translate-x-0 scale-100 pointer-events-auto"
                           : "opacity-0 -translate-x-4 scale-95 pointer-events-none"
-                      }`}
+                        }`}
                     >
-                      <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-brand-red/90 mb-1 block">
+                      <span className="text-[12px] sm:text-sm uppercase font-mono tracking-[0.25em] text-brand-red/90 mb-1 block">
                         {m.text}
                       </span>
-                      <p className="text-[13px] sm:text-sm text-white/60 leading-relaxed font-light tracking-wide max-w-xs sm:max-w-sm">
+                      <p className="text-[15px] sm:text-base text-white/60 leading-relaxed font-light tracking-wide max-w-xs sm:max-w-sm">
                         {m.desc}
                       </p>
                     </div>
@@ -220,7 +250,7 @@ export default function ScrollSequence() {
             </div>
 
             {/* Top-Right Cinematic Assembly Logger */}
-            <div className="absolute top-12 right-6 sm:right-12 pointer-events-none font-mono text-[8px] uppercase tracking-[0.25em] text-white/10 hidden md:block">
+            <div className="absolute top-12 right-6 sm:right-12 pointer-events-none font-mono text-[11px] uppercase tracking-[0.25em] text-white/10 hidden md:block">
               Assembly Node: Operational // FPS_60 // Payloads_OK
             </div>
           </>

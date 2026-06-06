@@ -74,7 +74,7 @@ export default function Showcase() {
   const [hoveredId, setHoveredId] = useState<number | null>(null);
 
   return (
-    <section id="work" className="relative py-24 md:py-32 w-full bg-[#000F08]">
+    <section id="work" className="relative py-24 md:py-32 w-full bg-transparent">
       
       {/* Background Imperial Red radial glow overlays */}
       <div className="absolute right-[-10%] top-[20%] w-[50vw] h-[50vw] rounded-full ambient-glow-red -z-20 opacity-20 pointer-events-none filter blur-3xl"></div>
@@ -87,15 +87,15 @@ export default function Showcase() {
           <div className="flex flex-col gap-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 border border-brand-red/20 bg-brand-red/5 rounded-full w-fit backdrop-blur-sm select-none">
               <Code2 className="w-3.5 h-3.5 text-brand-red animate-pulse" />
-              <span className="text-[10px] font-bold uppercase tracking-widest text-brand-red">
+              <span className="text-[12px] sm:text-[13px] font-bold uppercase tracking-widest text-brand-red">
                 Selected Works & Case Studies
               </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white select-none uppercase">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white select-none uppercase">
               SELECTED <span className="text-gradient-red">ARCHIVES</span>
             </h2>
           </div>
-          <p className="max-w-md text-sm text-white/50 leading-relaxed font-light">
+          <p className="max-w-md text-base text-white/50 leading-relaxed font-light">
             Explore our curated work. Hover over each architectural block to reveal operational summaries, engineering configurations, and client outcomes.
           </p>
         </div>
@@ -109,7 +109,7 @@ export default function Showcase() {
                 key={p.id}
                 onMouseEnter={() => setHoveredId(p.id)}
                 onMouseLeave={() => setHoveredId(null)}
-                className="relative rounded-2xl border border-white/5 bg-[#000F08]/60 overflow-hidden flex flex-col justify-between transition-all duration-500 ease-out h-[380px] sm:h-[420px] glass-panel group"
+                className="relative rounded-2xl border border-white/5 bg-brand-black/25 overflow-hidden flex flex-col justify-between transition-all duration-500 ease-out h-[380px] sm:h-[420px] glass-panel group"
                 style={{
                   borderColor: isHovered ? "rgba(251, 54, 64, 0.35)" : "rgba(255, 255, 255, 0.05)",
                   boxShadow: isHovered ? "0 25px 50px rgba(251, 54, 64, 0.14), inset 0 0 20px rgba(251, 54, 64, 0.04)" : "none",
@@ -137,10 +137,10 @@ export default function Showcase() {
                   
                   {/* Top Row: Category & Stats */}
                   <div className="flex justify-between items-center mb-4">
-                    <span className="font-mono text-[9px] uppercase tracking-wider text-white/50">
+                    <span className="font-mono text-[11px] sm:text-[12px] uppercase tracking-wider text-white/50">
                       {p.category}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-widest text-brand-red bg-brand-red/5 px-2.5 py-1 border border-brand-red/15 rounded-sm">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-brand-red bg-brand-red/5 px-2.5 py-1 border border-brand-red/15 rounded-sm">
                       <ShieldCheck className="w-2.5 h-2.5" />
                       {p.stat}
                     </span>
@@ -148,7 +148,7 @@ export default function Showcase() {
 
                   {/* Title & Tech Stacks */}
                   <div>
-                    <h3 className="text-xl sm:text-2xl font-bold tracking-widest text-white mb-3 group-hover:text-brand-red transition-colors">
+                    <h3 className="text-2xl sm:text-3xl font-bold tracking-widest text-white mb-3 group-hover:text-brand-red transition-colors">
                       {p.title}
                     </h3>
                     
@@ -156,7 +156,7 @@ export default function Showcase() {
                       {p.tech.map((t, idx) => (
                         <span
                           key={idx}
-                          className="text-[8px] font-bold uppercase tracking-widest text-white/40 border border-white/5 px-2 py-0.5 rounded-full"
+                          className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-white/40 border border-white/5 px-2 py-0.5 rounded-full"
                         >
                           {t}
                         </span>
@@ -176,7 +176,7 @@ export default function Showcase() {
                       opacity: isHovered ? 1 : 0,
                     }}
                   >
-                    <p className="text-[12px] sm:text-xs text-white/60 leading-relaxed font-light mb-4">
+                    <p className="text-[14px] sm:text-sm text-white/60 leading-relaxed font-light mb-4">
                       {p.desc}
                     </p>
 
@@ -192,12 +192,12 @@ export default function Showcase() {
                       </div>
 
                       {/* Quote Text */}
-                      <p className="text-[11px] text-white/80 leading-relaxed font-light italic mb-1">
+                      <p className="text-[13px] sm:text-[14px] text-white/80 leading-relaxed font-light italic mb-1">
                         "{p.review.quote}"
                       </p>
                       
                       {/* Author Bio */}
-                      <div className="font-mono text-[7.5px] uppercase tracking-wider text-brand-red/80 font-bold">
+                      <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-brand-red/80 font-bold">
                         &mdash; {p.review.author}, {p.review.role}
                       </div>
                     </div>
@@ -206,7 +206,7 @@ export default function Showcase() {
                     <div className="flex gap-4 items-center">
                       <a
                         href={p.link}
-                        className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-brand-red hover:text-white transition-colors"
+                        className="inline-flex items-center gap-1.5 text-[12px] sm:text-[13px] text-brand-red hover:text-white transition-colors"
                       >
                         <span>Explore Launch Architecture</span>
                         <ExternalLink className="w-3.5 h-3.5" />
@@ -216,7 +216,7 @@ export default function Showcase() {
 
                   {/* Expand visual guides */}
                   <div
-                    className="flex justify-between items-center border-t border-white/5 pt-4 transition-all duration-500 font-mono text-[8px] uppercase tracking-widest text-white/30"
+                    className="flex justify-between items-center border-t border-white/5 pt-4 transition-all duration-500 font-mono text-[11px] uppercase tracking-widest text-white/30"
                     style={{
                       opacity: isHovered ? 0 : 1,
                       transform: isHovered ? "translateY(5px)" : "translateY(0)",

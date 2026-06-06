@@ -28,7 +28,7 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="services" className="relative py-24 md:py-32 w-full bg-brand-black/95">
+    <section id="services" className="relative py-24 md:py-32 w-full bg-brand-black/30">
       {/* Background ambient red glow */}
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] rounded-full ambient-glow-red -z-10 opacity-15"></div>
 
@@ -38,15 +38,15 @@ export default function Services() {
           <div className="flex flex-col gap-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 border border-brand-red/20 bg-brand-red/5 rounded-full w-fit">
               <Layers className="w-3.5 h-3.5 text-brand-red" />
-              <span className="text-[9px] font-bold uppercase tracking-widest text-brand-red">
+              <span className="text-[11px] sm:text-[12px] font-bold uppercase tracking-widest text-brand-red">
                 Operational Framework
               </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white select-none">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white select-none">
               THE LAUNCH <span className="text-gradient-red">SYSTEM</span>
             </h2>
           </div>
-          <p className="max-w-md text-sm text-white/50 leading-relaxed font-light">
+          <p className="max-w-md text-base text-white/50 leading-relaxed font-light">
             We operate through a highly unified construction process, building your digital presence layer by layer. From cinematic drafts to performant deployment.
           </p>
         </div>
@@ -66,7 +66,7 @@ export default function Services() {
                 <div>
                   {/* Phase & Icon Row */}
                   <div className="flex items-center justify-between mb-8">
-                    <span className="font-mono text-[9px] uppercase tracking-[0.25em] text-white/40 group-hover:text-brand-red/80 transition-colors">
+                    <span className="font-mono text-[11px] sm:text-[12px] uppercase tracking-[0.25em] text-white/40 group-hover:text-brand-red/80 transition-colors">
                       {s.phase}
                     </span>
                     <div className="w-10 h-10 rounded-lg border border-white/5 bg-white/5 flex items-center justify-center transition-all duration-500 group-hover:border-brand-red/35 group-hover:bg-brand-red/5 group-hover:shadow-[0_0_15px_rgba(251,54,64,0.15)]">
@@ -78,7 +78,7 @@ export default function Services() {
                   <h3 className="text-lg font-bold text-white tracking-tight mb-4 group-hover:text-brand-red transition-colors">
                     {s.title}
                   </h3>
-                  <p className="text-[12px] sm:text-sm text-white/50 leading-relaxed font-light mb-8">
+                  <p className="text-[14px] sm:text-base text-white/50 leading-relaxed font-light mb-8">
                     {s.desc}
                   </p>
                 </div>
@@ -87,7 +87,7 @@ export default function Services() {
                 <div className="border-t border-white/5 pt-6 mt-auto">
                   <ul className="flex flex-col gap-2">
                     {s.features.map((feat, fIdx) => (
-                      <li key={fIdx} className="flex items-center gap-2.5 text-[11px] font-medium tracking-wide text-white/60">
+                      <li key={fIdx} className="flex items-center gap-2.5 text-[13px] sm:text-sm font-medium tracking-wide text-white/60">
                         <span className="w-1.5 h-1.5 rounded-full bg-brand-red/60 group-hover:bg-brand-red transition-all"></span>
                         {feat}
                       </li>

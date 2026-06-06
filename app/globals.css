@@ -104,7 +104,7 @@ body {
 
 /* Canvas preloader helper styling */
 .sequence-canvas-active {
-  filter: saturate(1.1) contrast(1.05);
+  filter: none;
 }
 
 /* Ambient dynamic background lighting effects */

@@ -124,7 +124,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-24 md:py-32 w-full bg-brand-black">
+    <section id="contact" className="relative py-24 md:py-32 w-full bg-brand-black/30">
       {/* Background ambient red glow */}
       <div className="absolute right-[-10%] bottom-0 w-[50vw] h-[50vw] rounded-full ambient-glow-red -z-10 opacity-15"></div>
 
@@ -135,16 +135,16 @@ export default function Contact() {
           <div className="flex flex-col gap-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 border border-brand-red/20 bg-brand-red/5 rounded-full w-fit">
               <Send className="w-3.5 h-3.5 text-brand-red" />
-              <span className="text-[9px] font-bold uppercase tracking-widest text-brand-red">
+              <span className="text-[11px] sm:text-[12px] font-bold uppercase tracking-widest text-brand-red">
                 SECURE TRANSMISSION NODE
               </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white select-none">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white select-none">
               INITIALIZE <span className="text-gradient-red">LAUNCH</span>
             </h2>
           </div>
 
-          <p className="text-sm text-white/50 leading-relaxed font-light">
+          <p className="text-base text-white/50 leading-relaxed font-light">
             Ready to deploy your digital architecture? Construct your project guidelines, transmit your system values, and our engineering unit will formulate a luxury framework within 24 hours.
           </p>
 
@@ -155,8 +155,8 @@ export default function Contact() {
                 <Mail className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="font-mono text-[9px] uppercase tracking-wider text-white/40">Secure Email</h4>
-                <a href="mailto:construct@launchlayer.agency" className="text-[13px] font-medium text-white hover:text-brand-red transition-colors">
+                <h4 className="font-mono text-[11px] sm:text-[12px] uppercase tracking-wider text-white/40">Secure Email</h4>
+                <a href="mailto:construct@launchlayer.agency" className="text-[15px] sm:text-base font-medium text-white hover:text-brand-red transition-colors">
                   construct@launchlayer.agency
                 </a>
               </div>
@@ -167,8 +167,8 @@ export default function Contact() {
                 <Phone className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="font-mono text-[9px] uppercase tracking-wider text-white/40">Direct Hotlink</h4>
-                <a href="tel:+18885055297" className="text-[13px] font-medium text-white hover:text-brand-red transition-colors">
+                <h4 className="font-mono text-[11px] sm:text-[12px] uppercase tracking-wider text-white/40">Direct Hotlink</h4>
+                <a href="tel:+18885055297" className="text-[15px] sm:text-base font-medium text-white hover:text-brand-red transition-colors">
                   +1 (888) 505-LAYR
                 </a>
               </div>
@@ -179,8 +179,8 @@ export default function Contact() {
                 <MapPin className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="font-mono text-[9px] uppercase tracking-wider text-white/40">Headquarters</h4>
-                <span className="text-[13px] font-medium text-white">
+                <h4 className="font-mono text-[11px] sm:text-[12px] uppercase tracking-wider text-white/40">Headquarters</h4>
+                <span className="text-[15px] sm:text-base font-medium text-white">
                   Orbiting Earth, System Node 01
                 </span>
               </div>
@@ -188,10 +188,10 @@ export default function Contact() {
 
             {/* Corporate verification & direct phone trust block */}
             <div className="mt-6 pt-6 border-t border-white/5 flex flex-col gap-2.5">
-              <span className="font-mono text-[9px] uppercase tracking-wider text-brand-red font-bold">
+              <span className="font-mono text-[11px] sm:text-[12px] uppercase tracking-wider text-brand-red font-bold">
                 Operational Authentication
               </span>
-              <p className="text-[12px] text-white/50 leading-relaxed font-light">
+              <p className="text-[14px] sm:text-[15px] text-white/50 leading-relaxed font-light">
                 Launch Layer Ltd. is an established, registered digital engineering collective. Full operations are active Monday &mdash; Friday, 09:00 &mdash; 18:00 EST. 
                 Direct secure voice authorization line: <a href="tel:+18885055297" className="text-brand-red hover:underline font-medium">+1 (888) 505-5297</a>.
               </p>
@@ -201,7 +201,7 @@ export default function Contact() {
 
         {/* Right Column: Encrypted Form Container */}
         <div className="lg:col-span-7 w-full">
-          <div className="relative rounded-2xl glass-panel p-8 md:p-10 border border-white/5 bg-brand-black/45 glass-card-glow min-h-[460px] flex flex-col justify-center overflow-hidden">
+          <div className="relative rounded-2xl glass-panel p-8 md:p-10 border border-white/5 bg-brand-black/20 glass-card-glow min-h-[460px] flex flex-col justify-center overflow-hidden">
             
             {/* Form Success Panel */}
             {submitted ? (
@@ -213,7 +213,7 @@ export default function Contact() {
                   <h3 className="text-xl font-bold tracking-wider text-white uppercase">
                     TRANSMISSION COMPLETE
                   </h3>
-                  <p className="max-w-md text-xs sm:text-sm text-white/50 leading-relaxed font-light">
+                  <p className="max-w-md text-sm sm:text-base text-white/50 leading-relaxed font-light">
                     Project Launch Request Initialized! Our core engineering unit has secured your data layers. We will link up with you shortly.
                   </p>
                 </div>
@@ -225,7 +225,7 @@ export default function Contact() {
                     setSliderUnlocked(false);
                     setSliderVal(0);
                   }}
-                  className="mt-4 px-6 py-2.5 border border-white/10 hover:border-brand-red rounded-full text-[10px] font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors"
+                  className="mt-4 px-6 py-2.5 border border-white/10 hover:border-brand-red rounded-full text-[12px] font-bold uppercase tracking-widest text-white/60 hover:text-white transition-colors"
                 >
                   New Submission
                 </button>
@@ -238,10 +238,10 @@ export default function Contact() {
                   <div className="absolute inset-0 border-t-2 border-brand-red rounded-full animate-spin"></div>
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <h3 className="text-xs font-bold tracking-[0.25em] text-brand-red uppercase animate-pulse">
+                  <h3 className="text-sm font-bold tracking-[0.25em] text-brand-red uppercase animate-pulse">
                     ENCRYPTING INQUIRY
                   </h3>
-                  <p className="font-mono text-[9px] text-white/30 tracking-widest uppercase">
+                  <p className="font-mono text-[11px] text-white/30 tracking-widest uppercase">
                     Securing transmission payload layers...
                   </p>
                 </div>
@@ -254,7 +254,7 @@ export default function Contact() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   {/* Name field */}
                   <div className="flex flex-col gap-1.5">
-                    <label htmlFor="name" className="font-mono text-[8px] uppercase tracking-widest text-white/40">
+                    <label htmlFor="name" className="font-mono text-[11px] uppercase tracking-widest text-white/40">
                       Operator Name
                     </label>
                     <input
@@ -264,7 +264,7 @@ export default function Contact() {
                       value={form.name}
                       onChange={handleInputChange}
                       placeholder="e.g. Alexis Carter"
-                      className="w-full bg-[#000F08] border border-white/5 rounded-lg px-4 py-3 text-xs text-white placeholder-white/20 focus:border-brand-red/50 focus:outline-none transition-colors"
+                      className="w-full bg-[#000F08] border border-white/5 rounded-lg px-4 py-3 text-sm text-white placeholder-white/20 focus:border-brand-red/50 focus:outline-none transition-colors"
                       required
                       suppressHydrationWarning
                     />
@@ -272,7 +272,7 @@ export default function Contact() {
 
                   {/* Email field */}
                   <div className="flex flex-col gap-1.5">
-                    <label htmlFor="email" className="font-mono text-[8px] uppercase tracking-widest text-white/40">
+                    <label htmlFor="email" className="font-mono text-[11px] uppercase tracking-widest text-white/40">
                       Transmission Email
                     </label>
                     <input
@@ -282,7 +282,7 @@ export default function Contact() {
                       value={form.email}
                       onChange={handleInputChange}
                       placeholder="e.g. alexis@company.com"
-                      className="w-full bg-[#000F08] border border-white/5 rounded-lg px-4 py-3 text-xs text-white placeholder-white/20 focus:border-brand-red/50 focus:outline-none transition-colors"
+                      className="w-full bg-[#000F08] border border-white/5 rounded-lg px-4 py-3 text-sm text-white placeholder-white/20 focus:border-brand-red/50 focus:outline-none transition-colors"
                       required
                       suppressHydrationWarning
                     />
@@ -291,7 +291,7 @@ export default function Contact() {
 
                 {/* Message field */}
                 <div className="flex flex-col gap-1.5">
-                  <label htmlFor="message" className="font-mono text-[8px] uppercase tracking-widest text-white/40">
+                  <label htmlFor="message" className="font-mono text-[11px] uppercase tracking-widest text-white/40">
                     Project Architecture Spec
                   </label>
                   <textarea
@@ -301,14 +301,14 @@ export default function Contact() {
                     value={form.message}
                     onChange={handleInputChange}
                     placeholder="Describe your design, development, and launch parameters..."
-                    className="w-full bg-[#000F08] border border-white/5 rounded-lg px-4 py-3 text-xs text-white placeholder-white/20 focus:border-brand-red/50 focus:outline-none transition-colors resize-none"
+                    className="w-full bg-[#000F08] border border-white/5 rounded-lg px-4 py-3 text-sm text-white placeholder-white/20 focus:border-brand-red/50 focus:outline-none transition-colors resize-none"
                     required
                   />
                 </div>
 
                 {/* Error Banner */}
                 {errorMsg && (
-                  <div className="flex items-center gap-2 p-3 border border-brand-red/20 bg-brand-red/5 rounded-lg text-brand-red text-[11px] font-medium leading-none">
+                  <div className="flex items-center gap-2 p-3 border border-brand-red/20 bg-brand-red/5 rounded-lg text-brand-red text-[13px] font-medium leading-none">
                     <ShieldAlert className="w-3.5 h-3.5" />
                     <span>{errorMsg}</span>
                   </div>
@@ -316,7 +316,7 @@ export default function Contact() {
 
                 {/* Captcha Slider Spam Shield */}
                 <div className="flex flex-col gap-2">
-                  <span className="font-mono text-[8px] uppercase tracking-widest text-white/40">
+                  <span className="font-mono text-[11px] uppercase tracking-widest text-white/40">
                     Transmission Captcha Shield
                   </span>
                   
@@ -364,7 +364,7 @@ export default function Contact() {
 
                     {/* Text guide */}
                     <span
-                      className={`absolute inset-0 flex items-center justify-center pointer-events-none font-mono text-[9px] uppercase tracking-[0.2em] transition-opacity duration-300 ${
+                      className={`absolute inset-0 flex items-center justify-center pointer-events-none font-mono text-[11px] uppercase tracking-[0.2em] transition-opacity duration-300 ${
                         sliderVal > 30 ? "opacity-0" : "opacity-100 text-white/30"
                       }`}
                     >
@@ -383,7 +383,7 @@ export default function Contact() {
                     onChange={handleInputChange}
                     className="w-3.5 h-3.5 rounded border border-white/15 bg-black/40 mt-0.5 accent-brand-red focus:ring-0 cursor-pointer"
                   />
-                  <label htmlFor="agree" className="text-[11px] text-white/40 leading-relaxed font-light">
+                  <label htmlFor="agree" className="text-[13px] text-white/40 leading-relaxed font-light">
                     I agree to the secure privacy guidelines and technical transmission protocols.
                   </label>
                 </div>
@@ -392,7 +392,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className={`w-full py-3.5 rounded-lg border font-bold uppercase tracking-widest text-xs select-none flex items-center justify-center gap-2 cursor-pointer transition-all duration-300 ${
+                  className={`w-full py-3.5 rounded-lg border font-bold uppercase tracking-widest text-sm select-none flex items-center justify-center gap-2 cursor-pointer transition-all duration-300 ${
                     sliderUnlocked
                       ? "border-brand-red bg-brand-red text-white shadow-[0_4px_20px_rgba(251,54,64,0.3)] hover:shadow-[0_4px_30px_rgba(251,54,64,0.15)]"
                       : "border-white/5 bg-white/5 text-white/20 cursor-not-allowed"

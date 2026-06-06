@@ -17,7 +17,7 @@ export default function Home() {
       <Navbar />
 
       {/* Main Container Assembly */}
-      <main className="flex-1 w-full flex flex-col items-center">
+      <main className="flex-1 w-full flex flex-col items-center relative z-20">
         {/* Cinematic Hero Emitter & 3D WebGL Canvas */}
         <Hero />
 
