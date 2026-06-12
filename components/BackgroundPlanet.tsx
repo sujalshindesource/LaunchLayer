@@ -22,9 +22,7 @@ export default function BackgroundPlanet() {
         style={{ background: "radial-gradient(circle, rgba(251,54,64,0.18) 0%, transparent 65%)" }}
       />
 
-      <style>{`
-        main, header, footer { position: relative; z-index: 20; }
-      `}</style>
+      {/* Removed: inline style was capping header z-index to 20, overriding Tailwind z-50 on navbar */}
     </>
   );
 }

@@ -46,7 +46,7 @@ export default function Hero() {
     let height = canvas.height = window.innerHeight;
 
     const isMobile = width < 768;
-    const maxParticles = isMobile ? 35 : 75;
+    const maxParticles = isMobile ? 20 : 45;
     const particles: Array<{
       x: number;
       y: number;
@@ -262,8 +262,14 @@ export default function Hero() {
                 allow="autoplay; fullscreen"
               ></iframe>
               
-              {/* Masking telemetry panel overlay to cover external Spline watermarks */}
-              <div className="absolute bottom-2.5 right-2.5 bg-[#000F08] border border-brand-red/25 px-2 py-0.5 rounded text-[11px] font-mono text-brand-red uppercase tracking-widest z-20 select-none flex items-center gap-1.5 shadow-[0_0_8px_rgba(251,54,64,0.3)]">
+              {/* Covers the Spline "Built with Hana" watermark in bottom-left */}
+              <div className="absolute bottom-0 left-0 w-48 h-10 bg-[#000F08] z-20 pointer-events-none" />
+              
+              {/* Covers Spline watermark in bottom-right area */}
+              <div className="absolute bottom-0 right-0 w-48 h-10 bg-[#000F08] z-20 pointer-events-none" />
+
+              {/* Your own branding badge — bottom right */}
+              <div className="absolute bottom-2.5 right-2.5 bg-[#000F08] border border-brand-red/25 px-2 py-0.5 rounded text-[11px] font-mono text-brand-red uppercase tracking-widest z-30 select-none flex items-center gap-1.5 shadow-[0_0_8px_rgba(251,54,64,0.3)]">
                 <span className="w-1 h-1 rounded-full bg-brand-red animate-ping"></span>
                 CORE_SYS // LNCH-LYR
               </div>

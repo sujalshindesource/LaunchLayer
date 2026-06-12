@@ -80,17 +80,18 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed left-0 right-0 z-50 transition-all duration-500 ease-out ${
+        style={{ zIndex: 9999 }}
+        className={`fixed left-0 right-0 transition-all duration-500 ease-out ${
           scrolled
             ? "top-4 px-4 sm:px-6 md:px-8"
-            : "top-0 px-0"
+            : "top-4 px-4 sm:px-6 md:px-8"
         }`}
       >
         <div
-          className={`mx-auto max-w-7xl transition-all duration-500 ease-out ${
+          className={`mx-auto max-w-7xl transition-all duration-500 ease-out rounded-full backdrop-blur-md px-6 py-2.5 md:py-3 max-w-4xl ${
             scrolled
-              ? "rounded-full bg-brand-black/60 border border-brand-red/10 backdrop-blur-md px-6 py-2.5 shadow-[0_10px_35px_rgba(0,15,8,0.7)] hover:border-brand-red/25 hover:shadow-[0_10px_40px_rgba(251,54,64,0.1)] md:py-3 max-w-4xl"
-              : "border-b border-white/5 bg-transparent px-6 py-5 md:px-12 md:py-6"
+              ? "bg-brand-black/80 border border-brand-red/20 shadow-[0_10px_35px_rgba(0,15,8,0.7)] hover:border-brand-red/35 hover:shadow-[0_10px_40px_rgba(251,54,64,0.12)]"
+              : "bg-brand-black/40 border border-white/8 shadow-[0_4px_20px_rgba(0,15,8,0.4)]"
           }`}
         >
           <div className="flex items-center justify-between">

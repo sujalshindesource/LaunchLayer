@@ -94,10 +94,12 @@ export default function Contact() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
+    // preventDefault stops the browser from doing a full page reload on form submit
     e.preventDefault();
     setErrorMsg("");
 
+    // Client-side validation before we even hit the network
     if (!form.name || !form.email || !form.message) {
       setErrorMsg("Please fill out all transmission fields.");
       return;
@@ -114,13 +116,57 @@ export default function Contact() {
     setIsSubmitting(true);
     setRocketLaunched(true);
 
-    // Simulate encrypted data submission delays
-    setTimeout(() => {
+    try {
+      // POST the form data as JSON to our Next.js API route.
+      // fetch() is the browser's built-in HTTP client.
+      // "Content-Type: application/json" tells the server we're sending JSON.
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          message: form.message,
+        }),
+      });
+
+      // res.json() parses the JSON response body from our API route
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        // Server returned an error — show it to the user
+        setErrorMsg(data.error || "Submission failed. Please try again.");
+        setIsSubmitting(false);
+        setRocketLaunched(false);
+        return;
+      }
+
+      // SUCCESS — enquiry saved to data/enquiries.json on the server.
+      // Now open a pre-filled email draft so you can reply to the user.
+      // encodeURIComponent() URL-encodes special characters so the mailto link works.
+      const subject = encodeURIComponent(`New Enquiry from ${form.name} — Launch Layer`);
+      const body = encodeURIComponent(
+        `Hi ${form.name},\n\nThank you for reaching out to Launch Layer!\n\nWe received your enquiry on ${new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })} and will get back to you within 24 hours.\n\nYour message:\n"${form.message}"\n\nBest regards,\nLaunch Layer Team\nezdeals.headquarter@gmail.com`
+      );
+      // Opens the user's email client with a pre-drafted reply.
+      // This runs in the background — the user sees the success screen, not the email app.
+      window.open(`mailto:${form.email}?subject=${subject}&body=${body}`, "_blank");
+
+      // Small delay so the rocket launch animation plays out before switching to success screen
+      setTimeout(() => {
+        setIsSubmitting(false);
+        setSubmitted(true);
+        setRocketLaunched(false);
+        setForm({ name: "", email: "", message: "", agree: false });
+      }, 1800);
+
+    } catch (err) {
+      // Network error (user offline, server down, etc.)
+      console.error("[Contact form] Submit error:", err);
+      setErrorMsg("Network error. Please check your connection and try again.");
       setIsSubmitting(false);
-      setSubmitted(true);
       setRocketLaunched(false);
-      setForm({ name: "", email: "", message: "", agree: false });
-    }, 2200);
+    }
   };
 
   return (
@@ -156,8 +202,8 @@ export default function Contact() {
               </div>
               <div>
                 <h4 className="font-mono text-[11px] sm:text-[12px] uppercase tracking-wider text-white/40">Secure Email</h4>
-                <a href="mailto:construct@launchlayer.agency" className="text-[15px] sm:text-base font-medium text-white hover:text-brand-red transition-colors">
-                  construct@launchlayer.agency
+                <a href="mailto:ezdeals.headquarter@gmail.com" className="text-[15px] sm:text-base font-medium text-white hover:text-brand-red transition-colors">
+                  ezdeals.headquarter@gmail.com
                 </a>
               </div>
             </div>
@@ -168,8 +214,8 @@ export default function Contact() {
               </div>
               <div>
                 <h4 className="font-mono text-[11px] sm:text-[12px] uppercase tracking-wider text-white/40">Direct Hotlink</h4>
-                <a href="tel:+18885055297" className="text-[15px] sm:text-base font-medium text-white hover:text-brand-red transition-colors">
-                  +1 (888) 505-LAYR
+                <a href="tel:+8422874964" className="text-[15px] sm:text-base font-medium text-white hover:text-brand-red transition-colors">
+                  +91 8422874964
                 </a>
               </div>
             </div>
@@ -181,12 +227,12 @@ export default function Contact() {
               <div>
                 <h4 className="font-mono text-[11px] sm:text-[12px] uppercase tracking-wider text-white/40">Headquarters</h4>
                 <span className="text-[15px] sm:text-base font-medium text-white">
-                  Orbiting Earth, System Node 01
+                  Panvel , new mumbai 
                 </span>
               </div>
             </div>
 
-            {/* Corporate verification & direct phone trust block */}
+            {/* Corporate verification & direct phone trust block
             <div className="mt-6 pt-6 border-t border-white/5 flex flex-col gap-2.5">
               <span className="font-mono text-[11px] sm:text-[12px] uppercase tracking-wider text-brand-red font-bold">
                 Operational Authentication
@@ -195,7 +241,7 @@ export default function Contact() {
                 Launch Layer Ltd. is an established, registered digital engineering collective. Full operations are active Monday &mdash; Friday, 09:00 &mdash; 18:00 EST. 
                 Direct secure voice authorization line: <a href="tel:+18885055297" className="text-brand-red hover:underline font-medium">+1 (888) 505-5297</a>.
               </p>
-            </div>
+            </div> */}
           </div>
         </div>
 

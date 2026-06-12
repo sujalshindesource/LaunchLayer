@@ -44,31 +44,43 @@ export default function ScrollSequence() {
   const [loadPercent, setLoadPercent] = useState(0);
   const [activeTextIdx, setActiveTextIdx] = useState<number | null>(null);
 
-  // Preloading image frames into buffer array
+  // Lazy-load frames only when ScrollSequence section enters viewport
   useEffect(() => {
-    let loadedCount = 0;
-    const tempImages: HTMLImageElement[] = [];
+    const section = triggerRef.current;
+    if (!section) return;
 
-    const handleImageLoad = () => {
-      loadedCount++;
-      const progress = Math.min(Math.round((loadedCount / framesCount) * 100), 100);
-      setLoadPercent(progress);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting) return;
+        observer.disconnect();
 
-      if (loadedCount === framesCount) {
-        setImages(tempImages);
-        setLoading(false);
-      }
-    };
+        let loadedCount = 0;
+        const tempImages: HTMLImageElement[] = new Array(framesCount);
 
-    for (let i = 1; i <= framesCount; i++) {
-      const img = new Image();
-      // Format number to 3-digit (e.g. 001, 054, etc.)
-      const frameStr = String(i).padStart(3, "0");
-      img.src = `/allframehere/ezgif-frame-${frameStr}.jpg`;
-      img.onload = handleImageLoad;
-      img.onerror = handleImageLoad; // Continue even if one fails
-      tempImages.push(img);
-    }
+        const handleImageLoad = () => {
+          loadedCount++;
+          const progress = Math.min(Math.round((loadedCount / framesCount) * 100), 100);
+          setLoadPercent(progress);
+          if (loadedCount === framesCount) {
+            setImages([...tempImages]);
+            setLoading(false);
+          }
+        };
+
+        for (let i = 1; i <= framesCount; i++) {
+          const img = new Image();
+          const frameStr = String(i).padStart(3, "0");
+          img.src = `/allframehere/ezgif-frame-${frameStr}.jpg`;
+          img.onload = handleImageLoad;
+          img.onerror = handleImageLoad;
+          tempImages[i - 1] = img;
+        }
+      },
+      { rootMargin: "200px" }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
   }, []);
 
   // GSAP scroll trigger scrubbing
@@ -150,13 +162,20 @@ export default function ScrollSequence() {
       frame: framesCount - 1,
       ease: "none",
       scrollTrigger: {
-        trigger: triggerRef.current, // Pin the parent section
+        trigger: triggerRef.current,
         start: "top top",
-        end: "+=260%", // Pin for 2.6x the screen height
-        scrub: 1,
-        pin: true, // Explicit GSAP Pinning
-        pinSpacing: true, // Spacing generated naturally by GSAP
-        anticipatePin: 0,
+        end: "+=260%",
+        scrub: 0.5,
+        // pinType: "transform" tells GSAP to pin by moving the element
+        // with CSS transform instead of position:fixed.
+        // position:fixed breaks Lenis because Lenis uses transforms for scrolling —
+        // two transforms on the same element = wrong position.
+        // "transform" pinning stacks correctly with Lenis's own transforms.
+        pinType: "transform",
+        pin: true,
+        pinSpacing: true,
+        anticipatePin: 1, // GSAP pre-calculates pin position 1 frame ahead
+                          // This eliminates the "jump" when scroll hits the pin point
         onUpdate: (self) => {
           drawFrame(scrollObj.frame);
 
@@ -183,16 +202,17 @@ export default function ScrollSequence() {
         if (lenis) lenis.resize();
       }, 300);
     };
-    window.removeEventListener("resize", resizeCanvas);
+
     document.addEventListener("fullscreenchange", handleFullscreenChange);
     document.addEventListener("webkitfullscreenchange", handleFullscreenChange);
-    // here is the may be the mistake 
+
     return () => {
       window.removeEventListener("resize", handleResize);
       document.removeEventListener("fullscreenchange", handleFullscreenChange);
       document.removeEventListener("webkitfullscreenchange", handleFullscreenChange);
       anim.scrollTrigger?.kill();
       anim.kill();
+      ScrollTrigger.getAll().forEach(t => t.kill());
     };
   }, [images]);
 

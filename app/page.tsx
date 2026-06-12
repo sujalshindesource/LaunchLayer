@@ -28,7 +28,7 @@ export default function Home() {
         <Services />
 
         {/* masonry / grid creative portfolio projects archive */}
-        <Showcase />
+        {/* <Showcase /> */}
 
         {/* Secured Inquiry Capture Node & slide capcha spam shield */}
         <Contact />
