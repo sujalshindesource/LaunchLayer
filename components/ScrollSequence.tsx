@@ -165,13 +165,7 @@ export default function ScrollSequence() {
         trigger: triggerRef.current,
         start: "top top",
         end: "+=260%",
-        scrub: 0.5,
-        // pinType: "transform" tells GSAP to pin by moving the element
-        // with CSS transform instead of position:fixed.
-        // position:fixed breaks Lenis because Lenis uses transforms for scrolling —
-        // two transforms on the same element = wrong position.
-        // "transform" pinning stacks correctly with Lenis's own transforms.
-        pinType: "transform",
+        scrub: 1,
         pin: true,
         pinSpacing: true,
         anticipatePin: 1, // GSAP pre-calculates pin position 1 frame ahead
